@@ -16,8 +16,9 @@ For making changes to the homepage, I need to first change the code of the respe
 For example, I open styles.css via VSD and type the changes, or copy in a replacement code, and then save the new file
 Then I have to push this file change to Git
 I do this by opening the Terminal in VS (Ctrl `), and then type:
+cd J:\Website\Hlavolusse-Labs
 git add .
-git commit -m "Update About section and color scheme"
+git commit -m "ADD BRIEF DESCRIPTON OF WHATEVER YOU DID"
 git push
 Then Netlify will auto-build and deploy
 HTML is the skeleton of a website (defines structure and content) - WHAT you see
@@ -34,9 +35,22 @@ Remote repo: On a server (like GitHub)
 Netlify builds your site from the remote Github repo whenever you push changes
 When I changed the server hosting my homepage files, I had to designate them again as a Git repository
 On the computer terminal, I added: 
-cd /path/to/homepage
+cd J:\Website\Hlavolusse-Labs
 git init
 git add .
 git commit -m "Initial commit"
 git remote add origin https://github.com/florian8472/Hlavolusse-Labs.git
 git push -u origin main
+In the future, when you want to push changes to git, just do this again:
+cd J:\Website\Hlavolusse-Labs
+git add .
+git commit -m "ADD BRIEF DESCRIPTON OF WHATEVER YOU DID"
+git push
+Updated July 10 2026, these are the commands when I need to push  a new change to github. 
+But first I make the change by opening the file with VSD and make the desired edits. Then I save that file.  
+I also make sure I am in the correct directory, by typing cd J:\Website\Hlavolusse-Labs-new into the terminal command prompt. 
+Then I do this:
+git status
+git add filename.html or filename.css or other (whatever the filename is)
+git commit -m "Describe your change"
+git push
