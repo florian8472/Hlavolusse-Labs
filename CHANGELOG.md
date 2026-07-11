@@ -48,9 +48,9 @@ git commit -m "ADD BRIEF DESCRIPTON OF WHATEVER YOU DID"
 git push
 Updated July 10 2026, these are the commands when I need to push  a new change to github. 
 But first I make the change by opening the file with VSD and make the desired edits. Then I save that file.  
-I also make sure I am in the correct directory, by typing cd J:\Website\Hlavolusse-Labs-new into the terminal command prompt. 
-Then I do this:
+I also make sure I am in the correct directory, by typing cd J:\Website\Hlavolusse-Labs into the terminal command prompt. 
+Then I execute these commands:
 git status
-git add filename.html or filename.css or other (whatever the filename is)
+git add .      (add . means "Add all changed, new, and deleted files in the current folder and its subfolders.")
 git commit -m "Describe your change"
 git push
