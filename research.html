@@ -1,51 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research · Gornalusse Hladik Vojtech Labs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <script defer src="assets/js/scripts.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-<!doctype html><html lang='en'><head><title>Research · Gornalusse Hladik Vojtech Labs</title>
-<meta charset='utf-8'>
-<meta name='viewport' content='width=device-width,initial-scale=1'>
-<link rel='preconnect' href='https://fonts.googleapis.com'>
-<link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
-<link href='https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Lora:wght@400;600&display=swap' rel='stylesheet'>
-<link rel='stylesheet' href='assets/css/styles.css'>
-<link rel='icon' type='image/png' href='assets/img/favicon.png'>
-<script defer src='assets/js/scripts.js'></script>
-</head><body>
-<a class='skip-link' href='#main'>Skip to main content</a>
+  <header class="site-header"> 
+    <a class="logo" href="index.html">Hladik Vojtech Gornalusse Labs</a> 
+    <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav"> 
+      <span class="sr-only">Menu</span> 
+      <span class="bar"></span><span class="bar"></span><span class="bar"></span> 
+    </button> 
+    
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary"> 
+      <ul> 
+        <li><a href="index.html">Home</a></li> 
+        <li><a href="about.html">About Our Labs</a></li> 
 
-<header class='site-header'>
-  <a class='logo' href='index.html'>Under Construction</a>
-  <button class='nav-toggle' aria-expanded='false' aria-controls='primary-nav'>
-    <span class='sr-only'>Menu</span>
-    <span class='bar'></span><span class='bar'></span><span class='bar'></span>
-  </button>
-  <nav id='primary-nav' class='primary-nav' aria-label='Primary'>
-    <ul>
-      <li><a href='index.html'>Home</a></li>
-      <li><a href='about.html'>About</a></li>
-      <li><a href='research.html'>Research</a></li>
-      <li><a href='team.html'>Team</a></li>
-      <li><a href='publications.html'>Publications</a></li>
-      <li><a href='contact.html'>Contact</a></li>
-    </ul>
-  </nav>
-</header>
+<!-- Research Dropdown Menu -->
+<li class="dropdown dropdown-research">
+  <a href="research.html">Our Research</a>
+  <ul class="dropdown-menu">
+    <li><a href="research.html">Research Projects</a></li>
+    <li><a href="publications.html">Publications</a></li>
+  </ul>
+</li>
 
-<main id='main' class='container'>
-  <section class='intro'>
-    <h1>Research</h1>
-    <p>We investigate reproductive immunity, the influence of sex hormones on mucosal defenses, and interactions with sexually transmitted pathogens such as HIV.</p>
-  </section>
-  <section class='cards'>
-    <article class='card'><h3>Reproductive Tract Immunity</h3><p>Cellular and molecular mechanisms that shape immunity across the menstrual cycle and pregnancy.</p><a href='#' class='card-link'>Learn more</a></article>
-    <article class='card'><h3>STIs & Host Defense</h3><p>Host–pathogen interactions with HIV, HSV, and Chlamydia.</p><a href='#' class='card-link'>Learn more</a></article>
-    <article class='card'><h3>Spatial & Single-Cell Transcriptomics</h3><p>Mapping immune cells within reproductive tissues.</p><a href='#' class='card-link'>Learn more</a></article>
-  </section>
-</main>
+        <!-- Team Dropdown Menu -->
+        <li class="dropdown">
+          <a href="team.html">Our Team</a>
+          <ul class="dropdown-menu">
+            <li><a href="team.html">Team Members</a></li>
+            <li><a href="laboutings.html">Lab Outings</a></li>
+          </ul>
+        </li>
 
-<footer class='site-footer'>
-  <div class='footer-inner'>
-    <p>© 2025 Florian Hladik · University of Washington, Department of Obstetrics and Gynecology</p>
-    <p><a href='mailto:contact@hlab.science'>contact@hlab.science</a></p>
-  </div>
-</footer>
+        <!-- Contact Dropdown Menu -->
+        <li class="dropdown"> 
+          <a href="contact.html">Get in Touch</a> 
+          <ul class="dropdown-menu">
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="participateinastudy.html">Participate in Study</a></li>
+            <li><a href="openpositions.html">Open Positions</a></li>
+          </ul>
+        </li> 
+      </ul> 
+    </nav>
+    <img class="header-logo" src="assets/img/W-Logo_White.png" alt="Lab logo">
+  </header> 
 
-</body></html>
+  <main id="main" class="container research-page">
+    <section class="research-section">
+      <h1>Our Research</h1>
+      <div class="research-group">
+        <p>Our laboratory investigates basic and translational aspects of mucosal immunity in the human reproductive tract. We study how it shapes the course of pregnancy, intersections with sexually transmitted pathogens (including HIV and Chlamydia), and how it is dynamically regulated by sex hormones and biological sex.</p>
+      </div>
+    </section>
+
+    <section class="research-section">
+      <div class="research-group">
+        <h2>Extracellular Vesicle Research</h2>
+        <ul class="research-list">
+          <li><a href="fnev.html">FNEV Study</a></li>
+          <li><a href="pregnancyandtolerance.html">Pregnancy and Tolerance Study</a></li>
+          <li><a href="sevhiv.html">Semen Exosomes and HIV Research</a></li>
+          <li><a href="zikavirusresearch.html">Zika Virus Research</a></li>
+        </ul>
+
+        <h2>HIV Research</h2>
+        <ul class="research-list">
+          <li><a href="cd101.html">CD101 Project</a></li>
+          <li><a href="mcells.html">M Cells</a></li>
+          <li><a href="sevhiv.html">Semen Exosomes and HIV Research</a></li>
+        </ul>
+
+        <h2>Mucosal Immunology Research</h2>
+        <ul class="research-list">
+          <li><a href="chlamydiavaccine.html">Chlamydia Vaccine Research</a></li>
+          <li><a href="granulysin.html">Granulysin Study</a></li>
+          <li><a href="progesterone.html">Progesterone Study</a></li>
+          <li><a href="rectalchlamydia.html">Rectal Chlamydia Project</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="research-section">
+      <h1>Publications</h1>
+      <div class="research-group">
+        <a class="cta" href="publications.html">View All Publications</a>
+      </div>
+    </section>
+  </main>
+
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-media">
+        <img src="assets/img/obstetricsgynecology_horiz_fullcolor_rgb.png" class="footer-logo" alt="University of Washington Obstetrics and Gynecology Logo">
+        <address>
+          <a href="mailto:obgynresearch@uw.edu">obgynresearch@uw.edu</a><br>
+          850 Republican Street<br>
+          Seattle, WA 98109
+        </address>
+      </div>
+      <p class="footer-copyright">© 2026 Florian Hladik · University of Washington, Department of Obstetrics and Gynecology</p>
+    </div>
+  </footer>
+</body>
+</html>

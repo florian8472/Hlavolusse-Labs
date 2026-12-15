@@ -1,59 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About · Gornalusse Hladik Vojtech Labs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <script defer src="assets/js/scripts.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-<!doctype html><html lang='en'><head><title>About · Gornalusse Hladik Vojtech Labs</title>
-<meta charset='utf-8'>
-<meta name='viewport' content='width=device-width,initial-scale=1'>
-<link rel='preconnect' href='https://fonts.googleapis.com'>
-<link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
-<link href='https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Lora:wght@400;600&display=swap' rel='stylesheet'>
-<link rel='stylesheet' href='assets/css/styles.css'>
-<link rel='icon' type='image/png' href='assets/img/favicon.png'>
-<script defer src='assets/js/scripts.js'></script>
-</head><body>
-<a class='skip-link' href='#main'>Skip to main content</a>
+  <header class="site-header"> 
+    <a class="logo" href="index.html">Hladik Vojtech Gornalusse Labs</a> 
+    <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav"> 
+      <span class="sr-only">Menu</span> 
+      <span class="bar"></span><span class="bar"></span><span class="bar"></span> 
+    </button> 
+    
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary"> 
+      <ul> 
+        <li><a href="index.html">Home</a></li> 
+        <li><a href="about.html">About Our Labs</a></li> 
 
-<header class='site-header'>
-  <a class='logo' href='index.html'>Under Construction</a>
-  <button class='nav-toggle' aria-expanded='false' aria-controls='primary-nav'>
-    <span class='sr-only'>Menu</span>
-    <span class='bar'></span><span class='bar'></span><span class='bar'></span>
-  </button>
-  <nav id='primary-nav' class='primary-nav' aria-label='Primary'>
-    <ul>
-      <li><a href='index.html'>Home</a></li>
-      <li><a href='about.html'>About</a></li>
-      <li><a href='research.html'>Research</a></li>
-      <li><a href='team.html'>Team</a></li>
-      <li><a href='publications.html'>Publications</a></li>
-      <li><a href='contact.html'>Contact</a></li>
-    </ul>
-  </nav>
-</header>
+<!-- Research Dropdown Menu -->
+<li class="dropdown dropdown-research">
+  <a href="research.html">Our Research</a>
+  <ul class="dropdown-menu">
+    <li><a href="research.html">Research Projects</a></li>
+    <li><a href="publications.html">Publications</a></li>
+  </ul>
+</li>
 
-<main id='main' class='container'>
-  <section class='content-grid'>
-    <article>
-      <h2>Vision</h2>
-      <p>We aim to generate new knowledge that will ultimately translate to better prevention and treatment of immunity-driven pregnancy disorders (e.g., preeclampsia, premature birth), sexually transmitted infections (e.g., HIV, herpes simplex, chlamydia), and diseases that are influenced by hormones and biological sex (e.g., autoimmune diseases, inflammatory fluctuations during the menstrual cycle).</p>
-    </article>
-    <article>
-      <h2>Mission</h2>
-      <p>Our team members come from many backgrounds, nationalities, ethnicities, and cultures. Together, we learn and innovate. We are invested in each other’s successes, goals, and careers. We collaborate extensively with investigators in different departments and institutions. We possess broad and advanced immunological and technologic skills, from standard immune assays to cutting edge spatial and single-cell transcriptomics, from basic diagnostic tests for communicable pathogens to complex virus sequencing, from classic DNA/RNA gel blotting to crystal digital polymerase chain reaction, from basic descriptive statistics to complex systems data analysis and visualization using coding in R. We leverage our strengths to incrementally and tenaciously push the boundaries of knowledge in reproductive immunity, sexually transmitted infections, and pregnancy-related disorders. We are serious in our scientific pursuits, but we leave room for fun; we love to celebrate each other’s successes and also help each other stand up after failure; we have great passion for our work, but we also cherish our families, friends, and pets. Maybe someday you will join us?
-</p>
-    </article>
-    <article class='motto'>
-      <h2>Motto</h2>
-      <blockquote>
-        <p>As scientists, we dedicate ourselves to uncovering new truths about the natural world. As human beings, we strive to cultivate the goodness within us, to respect our fellow citizens and the environment, and to help those who are less fortunate.</p>
-      </blockquote>
-    </article>
-  </section>
-</main>
+        <!-- Team Dropdown Menu -->
+        <li class="dropdown">
+          <a href="team.html">Our Team</a>
+          <ul class="dropdown-menu">
+            <li><a href="team.html">Team Members</a></li>
+            <li><a href="laboutings.html">Lab Outings</a></li>
+          </ul>
+        </li>
 
-<footer class='site-footer'>
-  <div class='footer-inner'>
-    <p>© 2025 Florian Hladik · University of Washington, Department of Obstetrics and Gynecology</p>
-    <p><a href='mailto:contact@hlab.science'>contact@hlab.science</a></p>
-  </div>
-</footer>
+        <!-- Contact Dropdown Menu -->
+        <li class="dropdown"> 
+          <a href="contact.html">Get in Touch</a> 
+          <ul class="dropdown-menu">
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="participateinastudy.html">Participate in Study</a></li>
+            <li><a href="openpositions.html">Open Positions</a></li>
+          </ul>
+        </li> 
+      </ul> 
+    </nav>
+    <img class="header-logo" src="assets/img/W-Logo_White.png" alt="Lab logo">
+  </header> 
 
-</body></html>
+  <main id="main" class="container">
+    <section class="content-grid">
+
+        <article id="vision">
+        <h1>The Hladik Vojtech Gornalusse Labs</h1>
+        <p>Dr. Florian Hladik, Dr. Lucia Vojtech, and Dr. Germán Gornalusse share laboratory space on the UW Medicine South Lake Union campus. Their labs are made up of a team of research engineers, technicians, postdoctoral fellows, graduate students, and undergraduate students who conduct research in the fields of reproductive immunology, sexually transmitted infections, and pregnancy-related disorders. While each investigator has their own unique interests and projects, they work collaboratively to advance our understanding of immunology as it relates of the fields of obstetrics and gynecology.</p>
+      </article>
+
+      <article id="motto" class="motto">
+        <p class="statement-callout">As scientists, we dedicate ourselves to uncovering new truths about the natural world. As human beings, we strive to cultivate the goodness within us, to respect our fellow citizens and the environment, and to help those who are less fortunate.</p>
+      </article>
+
+      
+
+      <article id="vision">
+        <h1>Vision and Mission</h1>
+        <p>We aim to generate new knowledge that will ultimately translate to better prevention and treatment of immunity-driven pregnancy disorders (e.g., preeclampsia, premature birth), sexually transmitted infections (e.g., HIV, herpes simplex, chlamydia), and diseases that are influenced by hormones and biological sex (e.g., autoimmune diseases, inflammatory fluctuations during the menstrual cycle).</p>
+        <p>Our team members come from many backgrounds, nationalities, ethnicities, and cultures. Together, we learn and innovate. We are invested in each other's successes, goals, and careers. We collaborate extensively with investigators in different departments and institutions. We possess broad and advanced immunological and technologic skills, from standard immune assays to cutting edge spatial and single-cell transcriptomics, from basic diagnostic tests for communicable pathogens to complex virus sequencing, from classic DNA/RNA gel blotting to crystal digital polymerase chain reaction, from basic descriptive statistics to complex systems data analysis and visualization using coding in R.</p>
+        <p>We leverage our strengths to incrementally and tenaciously push the boundaries of knowledge in reproductive immunity, sexually transmitted infections, and pregnancy-related disorders. We are serious in our scientific pursuits, but we leave room for fun; we love to celebrate each other's successes and also help each other stand up after failure; we have great passion for our work, but we also cherish our families, friends, and pets. Maybe someday you will join us?</p>
+      </article>
+
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-media">
+        <img src="assets/img/obstetricsgynecology_horiz_fullcolor_rgb.png" class="footer-logo" alt="University of Washington Obstetrics and Gynecology Logo">
+        <address>
+          <a href="mailto:obgynresearch@uw.edu">obgynresearch@uw.edu</a><br>
+          850 Republican Street<br>
+          Seattle, WA 98109
+        </address>
+      </div>
+      <p class="footer-copyright">© 2026 Florian Hladik · University of Washington, Department of Obstetrics and Gynecology</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -56,3 +56,15 @@ The contact form includes `data-netlify="true"`. Submissions appear under **Form
 
 ## License
 © 2025 Hladik Lab. All rights reserved.
+
+## To Update Publications
+To add a new paper in the future, you only need to copy a template, paste it at the top of your list, and swap out the text.The Simple Copy-Paste TemplateWhenever you have a new paper to add, copy this blank structural block:html<!-- New 
+
+<!-- New Publication Entry -->
+<li class='pub-item'>
+  <span class='pub-authors'>Author 1, Author 2, Author 3.</span>
+  <span class='pub-title'>
+    <a href='PASTE_LINK_HERE' target='_blank'>Title of the Scientific Paper.</a>
+  </span>
+  <span class='pub-journal'><em>Name of Academic Journal</em>, Year.</span>
+</li>

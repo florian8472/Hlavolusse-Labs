@@ -1,50 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1"> 
+  <title>Team · Gornalusse Hladik Vojtech Labs</title> 
+  <link rel="preconnect" href="https://googleapis.com"> 
+  <link rel="preconnect" href="https://gstatic.com" crossorigin> 
+  <link href="https://googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Lora:wght@400;600&display=swap" rel="stylesheet"> 
+  <link rel="stylesheet" href="assets/css/styles.css"> 
+  <link rel="icon" type="image/png" href="assets/img/favicon.png"> 
+  <script defer src="assets/js/scripts.js"></script> 
+</head>
+<body> 
+  <a class="skip-link" href="#main">Skip to main content</a> 
+  
+  <header class="site-header"> 
+    <a class="logo" href="index.html">Hladik Vojtech Gornalusse Labs</a> 
+    <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav"> 
+      <span class="sr-only">Menu</span> 
+      <span class="bar"></span><span class="bar"></span><span class="bar"></span> 
+    </button> 
+    
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary"> 
+      <ul> 
+        <li><a href="index.html">Home</a></li> 
+        <li><a href="about.html">About Our Labs</a></li> 
 
-<!doctype html><html lang='en'><head><title>Team · Gornalusse Hladik Vojtech Labs</title>
-<meta charset='utf-8'>
-<meta name='viewport' content='width=device-width,initial-scale=1'>
-<link rel='preconnect' href='https://fonts.googleapis.com'>
-<link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
-<link href='https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Lora:wght@400;600&display=swap' rel='stylesheet'>
-<link rel='stylesheet' href='assets/css/styles.css'>
-<link rel='icon' type='image/png' href='assets/img/favicon.png'>
-<script defer src='assets/js/scripts.js'></script>
-</head><body>
-<a class='skip-link' href='#main'>Skip to main content</a>
+<!-- Research Dropdown Menu -->
+<li class="dropdown dropdown-research">
+  <a href="research.html">Our Research</a>
+  <ul class="dropdown-menu">
+    <li><a href="research.html">Research Projects</a></li>
+    <li><a href="publications.html">Publications</a></li>
+  </ul>
+</li>
 
-<header class='site-header'>
-  <a class='logo' href='index.html'>Under Construction</a>
-  <button class='nav-toggle' aria-expanded='false' aria-controls='primary-nav'>
-    <span class='sr-only'>Menu</span>
-    <span class='bar'></span><span class='bar'></span><span class='bar'></span>
-  </button>
-  <nav id='primary-nav' class='primary-nav' aria-label='Primary'>
-    <ul>
-      <li><a href='index.html'>Home</a></li>
-      <li><a href='about.html'>About</a></li>
-      <li><a href='research.html'>Research</a></li>
-      <li><a href='team.html'>Team</a></li>
-      <li><a href='publications.html'>Publications</a></li>
-      <li><a href='contact.html'>Contact</a></li>
-    </ul>
-  </nav>
-</header>
+        <!-- Team Dropdown Menu -->
+        <li class="dropdown">
+          <a href="team.html">Our Team</a>
+          <ul class="dropdown-menu">
+            <li><a href="team.html">Team Members</a></li>
+            <li><a href="laboutings.html">Lab Outings</a></li>
+          </ul>
+        </li>
 
-<main id='main' class='container'>
-  <section class='intro'>
-    <h1>Team</h1>
-    <p>We are a diverse, collaborative group of scientists and trainees.</p>
-  </section>
-  <section class='profiles'>
-    <article class='profile'><img src='assets/img/profile_placeholder.png' alt='Profile photo of Florian Hladik'><h3>Florian Hladik, MD, PhD</h3><p>Research Professor · Principal Investigator</p><p>Interests: mucosal immunity, HIV, reproductive health.</p></article>
-    <article class='profile'><img src='assets/img/profile_placeholder.png' alt='Profile photo'><h3>Lab Member</h3><p>Role · Focus area</p></article>
-  </section>
-</main>
+        <!-- Contact Dropdown Menu -->
+        <li class="dropdown"> 
+          <a href="contact.html">Get in Touch</a> 
+          <ul class="dropdown-menu">
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="participateinastudy.html">Participate in Study</a></li>
+            <li><a href="openpositions.html">Open Positions</a></li>
+          </ul>
+        </li> 
+      </ul> 
+    </nav>
+    <img class="header-logo" src="assets/img/W-Logo_White.png" alt="Lab logo">
+  </header> 
 
-<footer class='site-footer'>
-  <div class='footer-inner'>
-    <p>© 2025 Florian Hladik · University of Washington, Department of Obstetrics and Gynecology</p>
-    <p><a href='mailto:contact@hlab.science'>contact@hlab.science</a></p>
-  </div>
-</footer>
+  <main id="main" class="container"> 
+    <section id="members" class="intro" style="padding-top: var(--space-4);"> 
+      <h1>Team</h1> 
+      <p>We are a diverse, collaborative group of scientists and trainees.</p> 
+    </section> 
 
-</body></html>
+    <section class="profiles"> 
+      <!-- Florian Hladik --> 
+      <article class="profile" data-member-citations="Florian Hladik|F Hladik|F. Hladik|Hladik Florian|Hladik F|Hladik F.|Hladik, Florian|Hladik, F|Hladik, F."> 
+        <img src="assets/img/hladik_florian.jpg" alt="Profile photo of Florian Hladik"> 
+        <div class="profile-details"> 
+          <h3>Florian Hladik, MD, PhD</h3> 
+          <p>Principal Investigator</p>
+          <p>Chief of Obstetrics and Gynecology Division of Research</p> 
+          <p>Research Professor</p>
+          <p>Interests: mucosal immunity, HIV, reproductive health.</p> 
+          <a href="https://orcid.org/0000-0002-0375-2764" target="_blank">ORCID</a> 
+        </div> 
+        <div class="profile-publications"> 
+          <h4>Recent Publications</h4> 
+          <ul class="dynamic-pub-target"></ul> 
+        </div> 
+      </article> 
+
+      <!-- Lucia Vojtech --> 
+      <article class="profile" data-member-citations="Lucia Vojtech|Lucia N Vojtech|Lucia N. Vojtech|L Vojtech|L. Vojtech|L N Vojtech|L. N. Vojtech|Vojtech Lucia|Vojtech Lucia N|Vojtech Lucia N.|Vojtech L|Vojtech L.|Vojtech LN|Vojtech L.N.|Vojtech L N|Vojtech L. N.|Vojtech, Lucia|Vojtech, Lucia N|Vojtech, Lucia N.|Vojtech, L|Vojtech, L.|Vojtech, LN|Vojtech, L.N.|Vojtech, L N|Vojtech, L. N."> 
+        <img src="assets/img/vojtech_lucia.jpg" alt="Profile photo"> 
+        <div class="profile-details"> 
+          <h3>Lucia Vojtech, PhD</h3>
+          <p>Principal Investigator</p>
+          <p>Research Associate Professor</p> 
+          <a href="https://orcid.org/0000-0003-2343-0719" target="_blank">ORCID</a> 
+        </div> 
+        <div class="profile-publications"> 
+          <h4>Recent Publications</h4> 
+          <ul class="dynamic-pub-target"></ul> 
+        </div> 
+      </article> 
+
+      <!-- Germán Gornalusse --> 
+      <article class="profile" data-member-citations="German Gornalusse|Germán Gornalusse|German G Gornalusse|German G. Gornalusse|Germán G Gornalusse|Germán G. Gornalusse|G Gornalusse|G. Gornalusse|GG Gornalusse|G.G. Gornalusse|G G. Gornalusse|G. G Gornalusse|G G Gornalusse|Gornalusse German|Gornalusse Germán|Gornalusse German G|Gornalusse Germán G|Gornalusse German G.|Gornalusse Germán G.|Gornalusse G|Gornalusse G.|Gornalusse GG|Gornalusse G.G.|Gornalusse G G|Gornalusse G. G.|Gornalusse, German|Gornalusse, Germán|Gornalusse, German G|Gornalusse, Germán G|Gornalusse, German G.|Gornalusse, Germán G.|Gornalusse, G|Gornalusse, G.|Gornalusse, GG|Gornalusse, G.G.|Gornalusse, G G|Gornalusse, G. G."> 
+        <img src="assets/img/gornalusse_German.jpg" alt="Profile photo"> 
+        <div class="profile-details"> 
+          <h3>Germán Gornalusse, PhD</h3> 
+          <p>Principal Investigator</p>
+          <p>Research Assistant Professor</p>
+          <a href="https://orcid.org/0000-0002-0582-9171" target="_blank">ORCID</a> 
+        </div> 
+        <div class="profile-publications"> 
+          <h4>Recent Publications</h4> 
+          <ul class="dynamic-pub-target"></ul> 
+        </div> 
+      </article>
+
+      <!-- Sean Hughes --> 
+      <article class="profile" data-member-citations="Sean Hughes|Sean M Hughes|Sean M. Hughes|S Hughes|S. Hughes|S M Hughes|S. M. Hughes|SM Hughes|S.M. Hughes|Hughes Sean|Hughes Sean M|Hughes Sean M.|Hughes S|Hughes S.|Hughes SM|Hughes S.M.|Hughes S M|Hughes S. M.|Hughes, Sean|Hughes, Sean M|Hughes, Sean M.|Hughes, S|Hughes, S.|Hughes, SM|Hughes, S.M.|Hughes, S M|Hughes, S. M."> 
+        <img src="assets/img/hughes_sean.jpg" alt="Profile photo"> 
+        <div class="profile-details"> 
+          <h3>Sean Hughes</h3> 
+          <p>Research Scientist/Engineer</p> 
+          <a href="https://orcid.org/0000-0002-9409-9405" target="_blank">ORCID</a> 
+        </div> 
+        <div class="profile-publications"> 
+          <h4>Recent Publications</h4> 
+          <ul class="dynamic-pub-target"></ul> 
+        </div> 
+      </article> 
+
+      <!-- Claire Levy --> 
+      <article class="profile" data-member-citations="Claire Levy|Claire N Levy|Claire N. Levy|C Levy|C. Levy|C N Levy|C. N. Levy|Levy Claire|Levy C|Levy C.|Levy CN|Levy C N|Levy C.N.|Levy, Claire|Levy, C|Levy, C.|Levy, Claire N|Levy, Claire N.|Levy, C N|Levy, C. N."> 
+        <img src="assets/img/levy_claire.jpg" alt="Profile photo"> 
+        <div class="profile-details"> 
+          <h3>Claire Levy</h3> 
+          <p>Research Scientist/Engineer</p> 
+          <a href="https://orcid.org/0000-0003-3204-211X" target="_blank">ORCID</a> 
+        </div> 
+        <div class="profile-publications"> 
+          <h4>Recent Publications</h4> 
+          <ul class="dynamic-pub-target"></ul> 
+        </div> 
+      </article> 
+
+      <!-- Shahrokh Paktinat --> 
+      <article class="profile" data-member-citations="Shahrokh Paktinat|S Paktinat|S. Paktinat|Paktinat Shahrokh|Paktinat S|Paktinat S.|Paktinat, Shahrokh|Paktinat, S|Paktinat, S."> 
+        <img src="assets/img/paktinat_shahrokh.jpg" alt="Profile photo"> 
+        <div class="profile-details"> 
+          <h3>Shahrokh Paktinat, PhD</h3> 
+          <p>Post Doctoral Scholar</p> 
+          <a href="https://orcid.org/0000-0003-1660-6878" target="_blank">ORCID</a> 
+        </div> 
+        <div class="profile-publications"> 
+          <h4>Recent Publications</h4> 
+          <ul class="dynamic-pub-target"></ul> 
+        </div> 
+      </article> 
+
+      <!-- Maryam Kalatehjari --> 
+      <article class="profile" data-member-citations="Maryam Kalatehjari|M Kalatehjari|M. Kalatehjari|Kalatehjari Maryam|Kalatehjari M|Kalatehjari M.|Kalatehjari, Maryam|Kalatehjari, M|Kalatehjari, M."> 
+        <img src="assets/img/kalatehjari_maryam.jpg" alt="Profile photo"> 
+        <div class="profile-details"> 
+          <h3>Maryam Kalatehjari, MD</h3> 
+          <p>Post Doctoral Scholar</p> 
+          <a href="https://orcid.org/0009-0003-1544-7913" target="_blank">ORCID</a> 
+        </div> 
+        <div class="profile-publications"> 
+          <h4>Recent Publications</h4> 
+          <ul class="dynamic-pub-target"></ul> 
+        </div> 
+      </article> 
+
+      <!-- Rachel Creighton --> 
+      <article class="profile" data-member-citations="Rachel Creighton|Rachel L Creighton|Rachel L. Creighton|R Creighton|R. Creighton|R L Creighton|R. L. Creighton|RL Creighton|R.L. Creighton|Creighton Rachel|Creighton Rachel L|Creighton Rachel L.|Creighton R|Creighton R.|Creighton RL|Creighton R.L.|Creighton R L|Creighton R. L.|Creighton, Rachel|Creighton, Rachel L|Creighton, Rachel L.|Creighton, R|Creighton, R.|Creighton, RL|Creighton, R.L.|Creighton, R L|Creighton, R. L."> 
+        <img src="assets/img/creighton_rachel.jpg" alt="Profile photo"> 
+        <div class="profile-details"> 
+          <h3>Rachel Creighton</h3> 
+          <p>Research Scientist/Engineer</p> 
+          <a href="https://orcid.org/0000-0001-7228-8451" target="_blank">ORCID</a> 
+        </div> 
+        <div class="profile-publications"> 
+          <h4>Recent Publications</h4> 
+          <ul class="dynamic-pub-target"></ul> 
+        </div> 
+      </article> 
+
+      <!-- Michelle Asencio --> 
+      <article class="profile" data-member-citations="Michelle Asencio|Michelle A Asencio|Michelle A. Asencio|M Asencio|M. Asencio|M A Asencio|M. A. Asencio|MA Asencio|M.A. Asencio|Asencio Michelle|Asencio Michelle A|Asencio Michelle A.|Asencio M|Asencio M.|Asencio MA|Asencio M.A.|Asencio M A|Asencio M. A.|Asencio, Michelle|Asencio, Michelle A|Asencio, Michelle A.|Asencio, M|Asencio, M.|Asencio, MA|Asencio, M.A.|Asencio, M A|Asencio, M. A."> 
+        <img src="assets/img/asencio_michelle.jpeg" alt="Profile photo"> 
+        <div class="profile-details"> 
+          <h3>Michelle Asencio</h3> 
+          <p>Research Technologist</p> 
+          <a href="https://orcid.org/0009-0009-6269-7783" target="_blank">ORCID</a> 
+        </div> 
+        <div class="profile-publications"> 
+          <h4>Recent Publications</h4> 
+          <ul class="dynamic-pub-target"></ul> 
+        </div> 
+      </article> 
+
+      <!-- Baolin Niu --> 
+      <article class="profile" data-member-citations="Baolin Niu|B Niu|B. Niu|Niu Baolin|Niu B|Niu B.|Niu, Baolin|Niu, B|Niu, B."> 
+        <img src="assets/img/niu_baolin.jpg" alt="Profile photo"> 
+        <div class="profile-details"> 
+          <h3>Baolin Niu</h3> 
+          <p>Research Technologist</p> 
+        </div> 
+        <div class="profile-publications"> 
+          <h4>Recent Publications</h4> 
+          <ul class="dynamic-pub-target"></ul> 
+        </div> 
+      </article> 
+
+      <!-- Nolawit Mulugeta --> 
+      <article class="profile" data-member-citations="Nolawit Mulugeta|Nolawit M Mulugeta|Nolawit M. Mulugeta|N Mulugeta|N. Mulugeta|N M Mulugeta|N. M. Mulugeta|NM Mulugeta|N.M. Mulugeta|Mulugeta Nolawit|Mulugeta Nolawit M|Mulugeta Nolawit M.|Mulugeta N|Mulugeta N.|Mulugeta NM|Mulugeta N.M.|Mulugeta N M|Mulugeta N. M.|Mulugeta, Nolawit|Mulugeta, Nolawit M|Mulugeta, Nolawit M.|Mulugeta, N|Mulugeta, N.|Mulugeta, NM|Mulugeta, N.M.|Mulugeta, N M|Mulugeta, N. M."> 
+        <img src="assets/img/mulugeta_nolawit.jpg" alt="Profile photo"> 
+        <div class="profile-details"> 
+          <h3>Nolawit Mulugeta</h3> 
+          <p>Graduate Student</p> 
+          <a href="https://orcid.org/0009-0006-7696-9303" target="_blank">ORCID</a> 
+        </div> 
+        <div class="profile-publications"> 
+          <h4>Recent Publications</h4> 
+          <ul class="dynamic-pub-target"></ul> 
+        </div> 
+      </article> 
+    </section>
+    <section id="trainees" class="intro" style="margin-top: var(--space-6); padding-top: var(--space-4);"> 
+      <h2>Students, Interns, and Volunteers</h2> 
+    </section> 
+    
+    <section class="profiles"> 
+      <article class="profile"><h3>Ayan Porwal</h3><p></p></article> 
+      <article class="profile"><h3>Liana Robin</h3><p></p></article> 
+      <article class="profile"><h3>Lila Stephens</h3><p></p></article> 
+    </section> 
+
+    <section id="alumni" class="intro" style="margin-top: var(--space-6); padding-top: var(--space-4);"> 
+      <h2>Alumni</h2> 
+    </section> 
+    <section class="profiles"> 
+      <article class="profile"><h3>Dendron Chamberlain</h3><p></p></article> 
+      <article class="profile"><h3>Adriana Cruz</h3><p></p></article> 
+      <article class="profile"><h3>Makayla-Jade Fontanilla</h3><p></p></article>
+      <article class="profile"><h3>Samridhee Gyawali</h3><p></p></article> 
+      <article class="profile"><h3>Vismaya Jiju</h3><p></p></article> 
+      <article class="profile"><h3>Julia Lemas</h3><p></p></article>
+      <article class="profile"><h3>Carly Ann Maxwell</h3><p></p></article> 
+      <article class="profile"><h3>Mica Ruthfield</h3><p></p></article> 
+      <article class="profile"><h3>Sachi Saxena</h3><p></p></article> 
+      <article class="profile"><h3>Abigail Spray</h3><p></p></article> 
+    </section> 
+  </main> 
+
+  <footer class="site-footer"> 
+    <div class="footer-inner"> 
+      <div class="footer-media"> 
+        <img src="assets/img/obstetricsgynecology_horiz_fullcolor_rgb.png" class="footer-logo" alt="University of Washington Obstetrics and Gynecology Logo"> 
+        <address> 
+          <a href="mailto:obgynresearch@uw.edu">obgynresearch@uw.edu</a><br> 
+          850 Republican Street<br> 
+          Seattle, WA 98109 
+        </address> 
+      </div> 
+      <p class="footer-copyright">© 2026 Florian Hladik · University of Washington, Department of Obstetrics and Gynecology</p> 
+    </div> 
+  </footer>
+</body> 
+</html>

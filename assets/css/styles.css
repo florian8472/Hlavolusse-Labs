@@ -1,18 +1,20 @@
-
-/* =========================================================
-   HLab.Science – Compact Theme (normalized hero/about blocks)
-   ========================================================= */
-
-/* ---------- CSS Variables ---------- */
+/* ==========================================================================
+   1. CORE INITIALIZATION (CSS Variables & Base Resets)
+   ========================================================================== */
 :root {
   /* Palette */
-  --color-primary: #2A9D8F;   /* teal */
-  --color-deep: #264653;      /* deep blue-green (header/footer bg) */
-  --color-accent: #E9C46A;    /* gold */
-  --color-highlight: #F77F00; /* deep orange (hover) */
+  --color-primary: #025b51;    /* Teal */
+  --color-deep: #004A9A;       /* Deep blue-green (header/footer bg) */
+  --color-accent: #E9C46A;     /* Gold */
+  --color-highlight: #65B9D3;  /* Deep orange (hover) */
   --color-text: #1D1D1D;
+  --color-text2: #bceeee;
   --color-bg: #F4F4F4;
   --color-white: #ffffff;
+    /* Gradient variables derived from your reference image palette */
+  --gradient-start: #004A9A;
+  --gradient-mid: #206c81;
+  --gradient-end: #025b51;
 
   /* Typography */
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
@@ -22,7 +24,7 @@
   --fs-1: 0.875rem;
   --fs-2: 1rem;
   --fs-3: 1.125rem;
-  --fs-4: 1.375rem;           /* brand in header (compact) */
+  --fs-4: 1.375rem;
   --fs-5: 1.875rem;
   --fs-6: clamp(2rem, 4vw + 1rem, 3.25rem);
 
@@ -36,18 +38,19 @@
   --space-7: 3.25rem;
 
   /* Layout */
-  --max-content: 72rem;       /* ~1152px */
+  --max-content: 72rem; /* ~1152px */
   --radius: 10px;
   --shadow-1: 0 2px 6px rgba(0,0,0,0.06);
   --shadow-2: 0 8px 24px rgba(0,0,0,0.12);
 }
 
-/* ---------- Base ---------- */
-*,
-*::before,
-*::after { box-sizing: border-box; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   margin: 0;
@@ -60,11 +63,174 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-img { max-width: 100%; height: auto; display: block; }
-a { color: var(--color-primary); text-decoration: none; }
-a:hover { color: var(--color-highlight); }
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
 
-.container { width: min(100% - 2rem, var(--max-content)); margin-inline: auto; }
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-highlight);
+}
+
+/* Base Page & Section Headings (Shared typography) */
+h1,
+h2 {
+  text-align: left;
+  padding: 0;
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+/* Primary Page Headings (Team, Research, Publications, Contact, etc.) */
+h1 {
+  margin: var(--space-6) 0 var(--space-4);
+  font-size: var(--fs-5);      /* 1.875rem (~30px) */
+  color: var(--color-deep);    /* Deep blue (#004A9A) */
+}
+
+/* Secondary Section Headings (Sub-sections & homepage Welcome) */
+h2 {
+  margin: var(--space-5) 0 var(--space-3);
+  font-size: var(--fs-4);      /* 1.375rem (~22px) — smaller than h1 */
+  color: var(--color-primary); /* Deep teal (#025b51) — distinct from h1 */
+}
+
+/* Shared decorative accent bar styling */
+h1::after,
+h2::after {
+  content: "";
+  display: block;
+  background: var(--color-highlight); /* Light cyan-blue (#65B9D3) for both H1 and H2 */
+  border-radius: 2px;
+  margin-top: var(--space-2);
+}
+
+/* 2x longer, bolder accent line under H1 */
+h1::after {
+  width: 144px;                /* Doubled from 72px */
+  height: 4px;
+}
+
+/* 2x longer, proportional accent line under H2 */
+h2::after {
+  width: 80px;                 /* Doubled from 40px */
+  height: 3px;
+}
+
+/* Protect header, footer, and hero display titles from inheriting body heading overrides */
+.site-header h1,
+.site-header h2,
+footer h1,
+footer h2 {
+  color: inherit;
+  font-size: inherit;
+  margin: 0;
+}
+
+.site-header h1::after,
+.site-header h2::after,
+footer h1::after,
+footer h2::after,
+.hero-title::after {
+  content: none;
+}
+
+
+p {
+  text-align: left;
+  margin: 0 0 var(--space-4); /* Consistent spacing between paragraphs */
+  padding: 0;
+  color: var(--color-text);
+  font-size: var(--fs-3);
+}
+
+/* Prevent the last paragraph in any container from adding trailing bottom gap */
+p:last-child {
+  margin-bottom: 0;
+}
+
+/* Protect header and footer typography from inheriting body heading/paragraph overrides */
+.site-header h2,
+footer h2 {
+  color: inherit;
+  font-size: inherit;
+  margin: 0;
+}
+
+.site-header h2::after,
+footer h2::after {
+  content: none;
+}
+
+.site-header p,
+footer p {
+  color: inherit;
+  font-size: inherit;
+  margin: 0;
+}
+
+.container {
+  width: min(100% - 2rem, var(--max-content));
+  margin-inline: auto;
+}
+
+article[id] {
+  scroll-margin-top: 80px;
+}
+
+/* Shared statement typography and spacing. */
+.statement-callout,
+.statement-callout-long {
+  margin: var(--space-1) 0;
+  padding: var(--space-4) 0 var(--space-1);
+  color: var(--color-primary);
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  line-height: 1.35;
+  font-weight: 800;
+}
+
+/* Short-line style: the top and bottom accents match in length. */
+.statement-callout::before,
+.statement-callout::after,
+.statement-callout-long::before,
+.statement-callout-long::after {
+  content: "";
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-highlight);
+}
+
+.statement-callout::before,
+.statement-callout::after {
+  width: 120px;
+}
+
+.statement-callout::before {
+  margin-bottom: var(--space-3);
+}
+
+.statement-callout::after,
+.statement-callout-long::after {
+  margin-top: var(--space-3);
+}
+
+/* Long-line style: both accents span the statement's full width. */
+.statement-callout-long::before,
+.statement-callout-long::after {
+  width: 100%;
+}
+
+.statement-callout-long::before {
+  margin-bottom: var(--space-3);
+}
 
 /* ---------- Accessibility ---------- */
 .skip-link {
@@ -72,6 +238,7 @@ a:hover { color: var(--color-highlight); }
   top: -1000px;
   left: -1000px;
 }
+
 .skip-link:focus {
   top: 0.5rem;
   left: 0.5rem;
@@ -83,78 +250,280 @@ a:hover { color: var(--color-highlight); }
   z-index: 2000;
 }
 
-/* ---------- Header (compact) ---------- */
+.welcome-text h2.no-accent-line::after {
+  content: none;
+}
+
+.welcome-media figcaption {
+  font-size: var(--fs-2);
+  font-weight: bold;
+  color: var(--color-primary);
+  margin-top: var(--space-2);
+  text-align: right;
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   2. HEADER & GLOBAL NAVIGATION BAR LAYOUT (FINAL)
+   ========================================================================== */
 .site-header {
-  background: var(--color-deep) !important;
-  color: var(--color-white) !important;
+  /* This creates your gradient background */
+  background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-mid) 50%, var(--gradient-end) 100%);
+  color: var(--color-white);
   position: sticky;
   top: 0;
   z-index: 1000;
-  border-bottom: 1px solid rgba(255,255,255,0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  
+  /* This puts the logo and menu items on one single line */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-1) var(--space-6);
+  /*In two-value shorthand, the first value controls top/bottom and the second value controls left/right.*/
 }
 
 .site-header .logo {
-  color: var(--color-white) !important;
+  color: var(--color-text1);
   font-weight: 800;
   letter-spacing: 0.02em;
-  font-size: var(--fs-4);
+  font-size: clamp(1.25rem, 1.75vw, 2.75rem);
+  /*  1.25rem (Minimum size — ~20px): The floor. Even on a very narrow smartphone screen, your title will never shrink smaller than this so it always stays readable.
+      1.75vw (Preferred/Fluid size — 1.75% of the viewport width): The scaler. On medium-sized screens (like tablets or smaller laptops), the browser calculates 1.75% of the window's total width and sizes the text dynamically to match.
+      2.75rem (Maximum size — ~44px): The ceiling. Even on a massive desktop monitor, your title will stop growing once it hits this size*/
   text-transform: uppercase;
-  padding: var(--space-3) 0;                 /* compact vertical rhythm */
+  padding: var(--space-2) 0;
+  text-decoration: none;
 }
 
-/* Nav layout: horizontal row (desktop) */
-.nav ul,
-.primary-nav ul {
+.primary-nav > ul {
   margin: 0;
   padding: 0;
   list-style: none;
   display: flex;
-  flex-wrap: nowrap;                         /* keep side-by-side */
-  gap: var(--space-4);
+  flex-wrap: nowrap;
+  background-color: transparent; /* Makes the dark background transparent so gradient shows */
 }
 
-/* High-contrast header links (override visited) */
-.site-header .nav a:link,
-.site-header .nav a:visited,
-.site-header .primary-nav a:link,
+.primary-nav li {
+  position: relative;
+  list-style: none;
+}
+
+/* These are your short vertical straight lines between links */
+.primary-nav > ul > li + li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: clamp(22px, 1.8vw, 32px); /* Scales smoothly with the menu text */
+  background-color: var(--color-white);
+  z-index: 1;
+}
+
+.site-header .primary-nav a,
+.site-header .primary-nav a:link, 
 .site-header .primary-nav a:visited {
-  color: #ffffff !important;                 /* white by default */
+  display: block;
+  color: var(--color-white);
+  font-family: var(--font-sans);
   font-weight: 600;
-  font-size: var(--fs-2);
+  font-size: clamp(1rem, 1.15vw, 1.45rem); /* Scales from 16px on laptops up to ~23px on wide screens */
   line-height: 1;
-  padding: var(--space-2) var(--space-2);    /* compact tap target */
+  padding: var(--space-2) var(--space-4);
   border-radius: 6px;
-}
-
-.site-header .nav a:hover,
-.site-header .nav a:focus,
-.site-header .primary-nav a:hover,
-.site-header .primary-nav a:focus {
-  color: var(--color-highlight) !important;  /* deep orange on hover/focus */
   text-decoration: none;
-  background: rgba(255,255,255,0.06);
 }
 
-.site-header .nav a:active,
-.site-header .primary-nav a:active { color: #ffffff !important; }
 
-/* Current page marker (optional) */
-.site-header .nav a[aria-current="page"],
-.site-header .nav .active > a,
-.site-header .primary-nav a[aria-current="page"],
+.site-header .primary-nav a:hover, 
+.site-header .primary-nav a:focus {
+  color: var(--color-highlight);
+  text-decoration: none;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.site-header .primary-nav a:active {
+  color: var(--color-accent);
+}
+
+.site-header .primary-nav a[aria-current="page"], 
 .site-header .primary-nav .active > a {
-  color: var(--color-accent) !important;     /* gold for current page */
+  color: var(--color-white);
+  background: rgba(0, 0, 0, 0.2);
 }
 
-/* Mobile toggle hidden (desktop-first) */
-.nav-toggle { display: none; }
+.nav-toggle {
+  display: none;
+}
 
-/* ---------- Hero (used on home) ---------- */
+/* Right-side Block W logo: vertically centered with balanced header spacing. */
+.site-header {
+  min-height: 96px;
+  padding-block: 8px;
+  padding-inline: 24px;
+}
+
+/* Works whether .header-logo is the image itself or a link wrapping the image. */
+.site-header > .header-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 72px;
+  width: 72px;
+  height: 72px;
+  margin-left: 24px;
+}
+
+.site-header > img.header-logo,
+.site-header > .header-logo img {
+  display: block;
+  width: 72px;
+  height: 72px;
+  max-width: 72px;
+  object-fit: contain;
+}
+
+@media (max-width: 768px) {
+  .site-header {
+    min-height: 72px;
+    padding-inline: 16px;
+  }
+
+  .site-header > .header-logo {
+    flex-basis: 48px;
+    width: 48px;
+    height: 48px;
+    margin-left: 12px;
+  }
+
+  .site-header > img.header-logo,
+  .site-header > .header-logo img {
+    width: 48px;
+    height: 48px;
+    max-width: 48px;
+  }
+}
+
+/* ==========================================================================
+   3. MULTI-LEVEL DROPDOWN IMPLEMENTATION
+   ========================================================================== */
+.dropdown-menu, .nested-menu {
+  display: none;
+  position: absolute;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  box-shadow: var(--shadow-2);
+}
+
+.dropdown-menu {
+  top: 100%;
+  left: 0;
+  background-color: var(--color-deep);
+  min-width: 200px;
+  padding: var(--space-2) 0;
+  border-radius: 0 0 var(--radius) var(--radius);
+  z-index: 1001;
+  flex-direction: column;
+}
+
+.dropdown-menu li {
+  width: 100%;
+  display: block;
+}
+
+.site-header .primary-nav .dropdown-menu a {
+  font-size: var(--fs-2);
+  white-space: nowrap;
+}
+
+
+.nested-menu {
+  top: 0;
+  left: 100%;
+  background-color: #2d2d2d;
+  min-width: 220px;
+  z-index: 1002;
+}
+
+.dropdown-submenu > a::after {
+  content: " \25B8";
+  float: right;
+  font-size: 0.8rem;
+  color: #ccc;
+}
+
+.primary-nav li.dropdown:hover > .dropdown-menu, 
+.primary-nav li.dropdown:focus-within > .dropdown-menu {
+  display: flex;
+}
+
+.dropdown-menu .dropdown-submenu:hover > .nested-menu,
+.dropdown-menu .dropdown-submenu:focus-within > .nested-menu {
+  display: block;
+}
+
+/* Align the rightmost dropdown menu to the right edge so it never overhangs the screen */
+.primary-nav > ul > li:last-child > .dropdown-menu {
+  left: auto;
+  right: 0;
+}
+
+/* Flip nested flyouts inward on the last two nav items so 420px combined width never clips */
+.primary-nav > ul > li:nth-last-child(-n + 2) .nested-menu {
+  left: auto;
+  right: 100%;
+}
+
+@media (min-width: 769px) {
+  .primary-nav > ul > li.dropdown-research .nested-menu {
+    left: auto;
+    right: 100%;
+  }
+}
+
+/* Add this at the end of styles.css to restyle the nested project flyout. */
+.primary-nav .dropdown-menu .nested-menu {
+  background: var(--gradient-start);
+  color: var(--color-white);
+  min-width: 260px;
+  max-width: calc(100vw - 2rem);
+  padding: var(--space-2) 0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-2);
+}
+
+.primary-nav .dropdown-menu .nested-menu a {
+  color: var(--color-white);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.primary-nav .dropdown-menu .nested-menu a:hover,
+.primary-nav .dropdown-menu .nested-menu a:focus {
+  color: var(--color-highlight);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+
+/* ==========================================================================
+   4. CONTENT BLOCKS & IMAGE GALLERIES
+   ========================================================================== */
 .hero {
-  padding: var(--space-7) 0 var(--space-6);
+  padding: var(--space-4);
   background: linear-gradient(to bottom, rgba(38,70,83,0.06), var(--color-bg));
 }
-.hero-text { max-width: 60ch; }
+/*This is the spacing after the "hero" image which is the big group photo*/
+
+.hero-text {
+  max-width: 60ch;
+}
+
 .hero-title {
   margin: 0 0 var(--space-2);
   font-size: var(--fs-6);
@@ -163,190 +532,608 @@ a:hover { color: var(--color-highlight); }
   color: var(--color-deep);
   line-height: 1.1;
 }
-.hero-text h1,
-.hero-text h2,
-.hero-text h3 {
-  text-align: left !important;
-  margin: 0 0 var(--space-2) !important;
-  padding: 0 !important;
-  color: var(--color-deep);
-  font-weight: 800;
-  letter-spacing: -0.01em;
-}
-.hero-text p {
-  text-align: left !important;
-  margin: 0 0 var(--space-3) !important;
-  padding: 0 !important;
-  text-indent: 0 !important;
-  border: 0 !important;
-  color: #223;
-  font-size: var(--fs-3);
-}
-.hero-media img { border-radius: var(--radius); box-shadow: var(--shadow-2); }
 
-/* ---------- About page content grid ---------- */
+.hero-media img {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-2);
+}
+
 .content-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-5);
   padding: var(--space-5) 0;
 }
-.content-grid article h2 {
-  text-align: left !important;
-  margin: 0 0 var(--space-2) !important;
-  padding: 0 !important;
-  color: var(--color-deep);
-  font-weight: 800;
-  letter-spacing: -0.01em;
-}
-.content-grid article p {
-  text-align: left !important;
-  margin: 0 0 var(--space-3) !important;
-  padding: 0 !important;
-  text-indent: 0 !important;
-  border: 0 !important;
-  color: #223;
-  font-size: var(--fs-3);
+/* Even vertical spacing above and below standalone section images (e.g., homepage microscope image) */
+.container > img,
+section > img {
+  margin-block: var(--space-5); /* Sets equal 1.75rem (~28px) gap above AND below */
 }
 
-/* ✅ Make Motto identical to Vision & Mission: remove blockquote indent/border */
-.content-grid article.motto blockquote {
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;           /* no left bar */
-}
-.content-grid article.motto blockquote::before,
-.content-grid article.motto blockquote::after {
-  content: none !important;       /* no decorative pseudo-elements */
-}
-.content-grid article.motto blockquote p {
-  margin: 0 0 var(--space-3) !important;
-  padding: 0 !important;
-  text-indent: 0 !important;
-  color: #223;
-  font-size: var(--fs-3);
+/* ---------- Research Page Hierarchy & Indentation ---------- */
+.research-section {
+  margin-bottom: var(--space-6);
 }
 
-/* ---------- Buttons (old accent text preserved) ---------- */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.6rem 1rem;                      /* slightly tighter */
-  border-radius: var(--radius);
-  font-weight: 700;
-  font-size: var(--fs-2);
-  border: 2px solid transparent;
-  box-shadow: var(--shadow-1);
-  transition: transform 120ms ease, box-shadow 180ms ease, background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+.research-section:last-child {
+  margin-bottom: var(--space-5); /* Keeps bottom gap to footer balanced (~38px) */
 }
-.btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-2); }
-.btn:active { transform: translateY(0); }
 
-/* Accent (gold) button retains dark text (original preference) */
-.btn.btn-accent {
-  background: var(--color-accent) !important;
-  color: #563b00 !important;                  /* dark text for readability */
+/* Indents H2 sub-categories neatly under the main H1 */
+.research-group {
+  padding-left: var(--space-3); /* ~28px clean indent under "Current Research Projects" */
 }
-.btn.btn-accent:hover { background: #f0c86f; }
 
-/* Primary (teal) button with white text */
-.btn.btn-primary {
-  background: var(--color-primary) !important;
-  color: #ffffff !important;
+/* Prevents the first H2 from double-stacking margin below H1 */
+.research-group > h2:first-child {
+  margin-top: 0;
 }
-.btn.btn-primary:hover { background: #23867d; }
 
-/* Outline variant */
-.btn.btn-outline {
-  background: transparent;
-  color: var(--color-primary);
-  border-color: var(--color-primary);
-}
-.btn.btn-outline:hover { color: #ffffff; background: var(--color-primary); }
-
-/* ---------- Sections ---------- */
-.section { padding: var(--space-5) 0; }
-.section-title {
-  margin: 0 0 var(--space-3);
-  font-size: var(--fs-5);
-  color: var(--color-deep) !important;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-.lead { font-size: var(--fs-3); color: #223; margin-bottom: var(--space-3); }
-
-/* ---------- Footer (compact) ---------- */
-.site-footer {
-  background: var(--color-deep) !important;
-  color: var(--color-white) !important;
-  padding: var(--space-4) 0;                 /* reduced height */
-  border-top: 1px solid rgba(255,255,255,0.08);
-  margin-top: var(--space-6);
-}
-.footer-inner {
-  width: min(100% - 2rem, var(--max-content));
-  margin-inline: auto;
+/* Indents study links slightly under each H2 and spaces them comfortably and subtle vertical guide line */
+.research-list {
+  list-style: none;
+  margin: 0 0 var(--space-5);
+  padding-left: var(--space-4); /* ~20px indent under each H2 */
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  flex-wrap: wrap;                            /* wrap nicely on small screens */
-}
-.site-footer a { color: var(--color-accent) !important; }
-.site-footer a:hover { color: var(--color-white) !important; }
-
-/* ---------- Utilities ---------- */
-.mt-0 { margin-top: 0; }
-.mb-0 { margin-bottom: 0; }
-.center { text-align: center; }
-
-/* ---------- Responsive ---------- */
-@media (max-width: 900px) {
-  .site-header .logo { font-size: 1.25rem; }
-  .nav ul, .primary-nav ul { gap: var(--space-3); }
-}
-@media (max-width: 768px) {
-  .container { width: min(100% - 1.5rem, var(--max-content)); }
-  .nav ul, .primary-nav ul { gap: var(--space-2); flex-wrap: wrap; }
-  .hero { padding: var(--space-6) 0 var(--space-5); }
-  .section { padding: var(--space-4) 0; }
-  .footer-inner { gap: var(--space-2); }
-}
-@media (max-width: 520px) {
-  .hero-title { font-size: clamp(1.75rem, 6vw + 1rem, 3rem); }
-  .btn { width: 100%; }
+  flex-direction: column;
+  gap: var(--space-2);
+  border-left: 2px solid rgba(0, 74, 154, 0.12)
 }
 
+.research-list:last-child {
+  margin-bottom: 0;
+}
 
-/* Welcome two-column layout */
-.welcome-split .welcome-grid {
+.research-list a {
+  font-size: var(--fs-3);
+  font-weight: 500;
+  color: #206c81;
+}
+
+.research-list a:hover {
+  color: lch(73.98% 64.87 81.69);
+}
+
+/* Responsive research project sidebar */
+.project-layout {
   display: grid;
-  grid-template-columns: 1fr 1fr; /* text | image */
+  grid-template-columns: minmax(220px, 16rem) minmax(0, 1fr);
   align-items: start;
-  gap: var(--space-6);
-  padding-top: var(--space-4);
+  gap: var(--space-5);
+  padding-block: var(--space-5);
 }
 
-.welcome-media img {
+.project-sidebar {
+  position: sticky;
+  top: 6rem;
+  padding: var(--space-4);
+  background: var(--color-white);
+  border-left: 4px solid var(--color-highlight);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+}
+
+.project-sidebar h2 {
+  margin: 0 0 var(--space-2);
+  color: var(--color-primary);
+  font-size: var(--fs-2);
+  line-height: 1.3;
+}
+
+.project-sidebar h2::after {
+  content: none;
+}
+
+.project-sidebar ul {
+  list-style: none;
+  margin: 0 0 var(--space-4);
+  padding: 0;
+}
+
+.project-sidebar ul:last-child {
+  margin-bottom: 0;
+}
+
+.project-sidebar li + li {
+  margin-top: var(--space-1);
+}
+
+.project-sidebar a {
+  display: block;
+  padding: 0.35rem 0.5rem;
+  border-radius: 6px;
+  color: #206c81;
+  line-height: 1.35;
+}
+
+.project-sidebar a:hover,
+.project-sidebar a:focus-visible {
+  color: var(--color-accent);
+  outline-offset: 1px;
+}
+
+.project-sidebar a[aria-current="page"] {
+  color: #B88B1B;
+  background: var(--color-white);
+  outline: 2px solid var(--color-white);
+  font-weight: 700;
+}
+
+.project-page-content {
+  min-width: 0;
+}
+
+.project-page-content > :first-child {
+  margin-top: 0;
+}
+
+@media (max-width: 768px) {
+  .project-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .project-sidebar {
+    position: static;
+  }
+}
+
+/* ---------- Lab Outings Tessellated Gallery ---------- */
+.outings-gallery {
+  column-width: 300px;
+  column-gap: var(--space-4);
+  margin-top: var(--space-4);
+  width: 100%;
+}
+
+.outings-gallery figure {
+  margin: 0 0 var(--space-4) 0;
+  display: inline-block;
+  width: 100%;
+  break-inside: avoid;
+}
+
+.outings-gallery img {
   width: 100%;
   height: auto;
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-2);
+  border-radius: 0;
+  box-shadow: var(--shadow-1);
 }
 
-.welcome-media .caption {
+.outings-gallery figcaption {
   font-size: var(--fs-1);
-  color: #666;
+  color: #555;
   margin-top: var(--space-2);
   text-align: center;
+  line-height: 1.4;
 }
 
-/* Stack on narrow screens */
+/* ==========================================================================
+   5. ACADEMIC PUBLICATIONS LOGIC
+   ========================================================================== */
+.publications-list-container {
+  padding: var(--space-4) 0 var(--space-6);
+}
+
+.pub-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.pub-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  background: var(--color-white);
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+}
+
+.pub-authors {
+  font-size: var(--fs-2);
+  color: var(--color-text);
+}
+
+.pub-authors strong {
+  color: var(--color-deep);
+  font-weight: 700;
+}
+
+.pub-title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-3);
+  font-weight: 600;
+  color: var(--color-deep);
+  line-height: 1.3;
+}
+
+.pub-journal {
+  font-size: var(--fs-1);
+  color: #555;
+}
+
+.pub-title a {
+  color: var(--color-deep);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.pub-title a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   6. PROFILE SYSTEM
+   ========================================================================== */
+.profiles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: var(--space-5); /* Adds clean breathing room below the intro paragraph */
+  margin-bottom: var(--space-6);
+  padding: 0;
+}
+
+.profile {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  background: var(--color-white);
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+  gap: var(--space-4);
+}
+
+.profile img {
+  display: inline-block;
+  width: auto;
+  height: 220px;
+  object-fit: contain;
+  border-radius: 0;
+  flex-shrink: 0;
+  max-width: 300px;
+}
+
+.profile-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-basis: 50%;
+  flex-grow: 1;
+  justify-content: flex-start;
+  padding-top: var(--space-2);
+}
+
+.profile-details h3 {
+  font-size: var(--fs-3);
+  color: var(--color-deep);
+  margin: 0;
+}
+
+.profile-details p {
+  font-size: var(--fs-2);
+  color: var(--color-text);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.profile-publications {
+  display: flex;
+  flex-direction: column;
+  flex-basis: 50%;
+  flex-grow: 1;
+  border-left: 1px solid rgba(0, 0, 0, 0.08);
+  padding-left: var(--space-4);
+  justify-content: flex-start;
+  padding-top: var(--space-2);
+}
+
+.profile-publications h4 {
+  font-size: var(--fs-1);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-primary);
+  margin: 0 0 var(--space-1) 0;
+}
+
+.profile-publications ul {
+  list-style: square;
+  padding-left: var(--space-3);
+  margin: 0;
+}
+
+.profile-publications li {
+  font-size: var(--fs-1);
+  line-height: 1.3;
+  margin-bottom: var(--space-1);
+  color: var(--color-text);
+}
+
+.profile-publications li:last-of-type {
+  margin-bottom: 0;
+}
+
+.profile-publications a {
+  color: var(--color-deep);
+  text-decoration: none;
+}
+
+.profile-publications a:hover {
+  color: var(--color-highlight);
+  text-decoration: underline;
+}
+/* ==========================================================================
+   7. FOOTER SYSTEM LAYOUT
+   ========================================================================== */
+footer {
+  padding: var(--space-2) var(--space-4) var(--space-6); /* Combines with image's margin-bottom for an even ~38px gap */
+  min-height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 12px;
+}
+
+.footer-inner {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+}
+
+.footer-media {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0;
+  padding: 0;
+  gap: 8px;
+}
+
+.footer-logo {
+  width: 290px;
+  height: auto;
+  display: block;
+}
+
+.footer-media address {
+  font-style: normal;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.footer-copyright {
+  margin: 0;
+  text-align: right;
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   8. RESPONSIVE MEDIA QUERIES (DESKTOP DOWNWARDS)
+   ========================================================================== */
 @media (max-width: 900px) {
-  .welcome-split .welcome-grid {
-    grid-template-columns: 1fr;
-    gap: var(--space-5);
+  .profile {
+    flex-direction: column;
+    align-items: flex-start;
   }
+  
+  .profile img {
+    height: 180px;
+  }
+  
+  .profile-details, 
+  .profile-publications {
+    flex-basis: 100%;
+    width: 100%;
+  }
+  
+  .profile-publications {
+    border-left: none;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    padding-left: 0;
+    padding-top: var(--space-3);
+    margin-top: var(--space-2);
+  }
+}
+
+@media (max-width: 768px) {
+  /* Your existing footer and profile styles remain exactly here */
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+  .footer-copyright { text-align: left; margin-top: 15px; }
+  .pub-item { padding: var(--space-3); }
+  .pub-title { font-size: var(--fs-2); }
+  .profile-publications ul li, .profile-details p, .profile-details h3 { overflow-wrap: break-word; word-break: break-word; }
+
+  /* New mobile menu arrangement */
+  .nav-toggle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: auto;
+    height: auto;
+    flex-shrink: 0;
+    color: var(--color-white);
+    font-family: var(--font-sans);
+    font-size: var(--fs-2);         /* 1rem (16px) — matches your desktop menu proportion */
+    font-weight: 600;               /* Matches your desktop menu link weight */
+    line-height: 1;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: var(--space-2) var(--space-3);
+    z-index: 1001;
+  }
+
+  .nav-toggle .bar {
+    width: 100%;
+    height: 2px;
+    background-color: var(--color-white);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+
+  .nav-toggle:hover,
+  .nav-toggle:focus {
+    color: var(--color-highlight);
+  }
+
+  .nav-toggle:hover .bar,
+  .nav-toggle:focus .bar {
+    background-color: var(--color-highlight);
+  }
+
+  .primary-nav {
+    position: fixed;
+    top: 0;
+    right: -100%; /* Hidden off-screen by default */
+    width: 260px;
+    height: 100vh;
+    overflow-y: auto; /* Allows scrolling if mobile submenus expand tall */
+    background: var(--color-deep); 
+    padding: 80px var(--space-4) var(--space-4);
+    box-shadow: var(--shadow-2);
+    transition: right 0.3s ease; /* Standard smooth slide */
+  }
+
+  /* This matches your JavaScript code to slide the menu open */
+  .primary-nav.open {
+    right: 0;
+  }
+
+  .primary-nav > ul {
+    flex-direction: column;
+    gap: var(--space-2);
+    background-color: transparent;
+  }
+
+  /* Hides the vertical lines on mobile since items are stacked */
+  .primary-nav > ul > li + li::before {
+    display: none;
+  }
+
+  /* Stack dropdown and nested submenus cleanly inside the mobile drawer */
+  .primary-nav > ul > li .dropdown-menu,
+  .primary-nav > ul > li .nested-menu {
+    position: static;
+    left: auto;
+    right: auto;
+    box-shadow: none;
+    min-width: 100%;
+    padding-left: var(--space-3);
+    background-color: rgba(0, 0, 0, 0.18);
+    border-radius: 6px;
+  }
+
+  .dropdown-menu a {
+    white-space: normal;
+  }
+
+  /* Stack contact form labels and inputs cleanly on narrow screens */
+  .form-row {
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .form-row label {
+    flex-basis: auto;
+    padding-top: 0;
+  }
+
+  .contact-form .cta {
+    margin-left: 0;
+  }
+  
+  /* Compact research indentation on narrow mobile screens */
+  .research-group {
+    padding-left: var(--space-3);
+  }
+
+  .research-list {
+    padding-left: var(--space-3);
+  }
+
+}
+
+/* ==========================================================================
+   9. CONTACT FORM CLEANUP AND ALIGNMENT MATRIX
+   ========================================================================== */
+.contact-form {
+  max-width: 600px;
+  margin-top: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4); /* Uniform breathing room between rows */
+}
+
+.form-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.form-row label {
+  flex-basis: 100px; /* Forces all text labels to have the exact same width */
+  flex-shrink: 0;
+  font-weight: 600;
+  font-size: var(--fs-2);
+  padding-top: var(--space-1); /* Vertically centers text with input borders */
+}
+
+.form-row input,
+.form-row textarea {
+  flex-grow: 1; /* Forces all inputs to expand and fill the remaining row space evenly */
+  width: 100%;
+  font-family: var(--font-sans);
+  font-size: var(--fs-2);
+  padding: var(--space-2);
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  background: var(--color-white);
+}
+
+.form-row textarea {
+  resize: vertical; /* Prevents users from breaking horizontal layouts when dragging */
+}
+
+/* Submit CTA Alignment Offset */
+.contact-form .cta {
+  margin-left: 114px; /* Matches label grid width (100px + 14px gap spacing) */
+}
+
+/* ==========================================================================
+   10. MAKE ALL CTA BUTTONS LOOK AND BEHAVE THE SAME
+   ========================================================================== */
+.cta {
+  align-self: flex-start;
+  display: inline-block;
+  cursor: pointer;
+  border: none;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  padding: var(--space-2) var(--space-5);
+  border-radius: 4px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-2);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 150ms ease;
+}
+
+.cta:hover,
+.cta:focus {
+  background-color: var(--color-highlight);
+  color: var(--color-white);
 }
